@@ -1,0 +1,15 @@
+name: Run
+on:
+  workflow_dispatch:
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: oven-sh/setup-bun@v2
+      - name: run
+        env:
+          GITHUB_TOKEN2: ${{ secrets.PATS }}
+        run: bun run index.js
